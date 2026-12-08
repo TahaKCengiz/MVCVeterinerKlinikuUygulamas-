@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Evcil Hayvan Düzenle";
+    Layout = "_UyeLayout";
+    ViewData["Menu"] = "uye-hayvan";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Evcil Hayvan Düzenle</h1>
+<p>Bilgi giriş ekranı. Alanlar örnek amaçlıdır.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel wide-form">
+<div class="form-grid">
+<div class="field"><label for="f-585483447818095914">Hayvan Adı</label><input id="f-585483447818095914" class="form-control" type="text" value="Pamuk">
+</div>
+<div class="field"><label for="f-611201026768508650">Tür</label><select id="f-611201026768508650" class="form-select"><option selected>Kedi</option><option>Köpek</option><option>Kuş</option><option>Diğer</option></select>
+</div>
+<div class="field"><label for="f-574925131732210584">Irk</label><input id="f-574925131732210584" class="form-control" type="text" value="British Shorthair">
+</div>
+<div class="field"><label for="f-2483722777260988863">Doğum Tarihi</label><input id="f-2483722777260988863" class="form-control" type="date" value="2023-05-12">
+</div>
+<div class="field"><label for="f-7097457887647926903">Kilo (kg)</label><input id="f-7097457887647926903" class="form-control" type="number" step="any" value="4.2">
+</div>
+<div class="field"><label for="f-5391116714536628384">Fotoğraf (isteğe bağlı)</label><input id="f-5391116714536628384" class="form-control" type="file">
+</div>
+</div>
+<div class="actions form-foot"><button type="button" class="btn btn-primary" disabled>Güncelle</button><a class="btn btn-outline-secondary" asp-controller="Uye" asp-action="Hayvan">Vazgeç</a>
+</div>
+</section>

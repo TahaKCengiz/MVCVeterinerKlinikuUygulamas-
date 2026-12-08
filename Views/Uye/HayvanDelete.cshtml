@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Evcil Hayvan Sil";
+    Layout = "_UyeLayout";
+    ViewData["Menu"] = "uye-hayvan";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Evcil Hayvan Sil</h1>
+<p>Silme onayı ekranı. Herhangi bir kayıt silinmez.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel danger-panel">
+<h2 class="danger">Kaydı silmek istediğinizden emin misiniz?</h2>
+<p class="muted">Örnek kayıt: Pamuk</p>
+<div class="actions"><button type="button" class="btn btn-danger" disabled>Sil</button><a class="btn btn-outline-secondary" asp-controller="Uye" asp-action="Hayvan">Vazgeç</a>
+</div>
+</section>

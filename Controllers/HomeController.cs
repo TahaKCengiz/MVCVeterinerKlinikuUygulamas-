@@ -11,6 +11,10 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult Hekimler() => View();
+
+    public IActionResult Hizmetler() => View();
+
     public IActionResult Privacy()
     {
         return View();

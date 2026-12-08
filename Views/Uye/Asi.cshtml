@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Aşı Takvimi";
+    Layout = "_UyeLayout";
+    ViewData["Menu"] = "uye-asi";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Aşı Takvimi</h1>
+<p>Evcil hayvanlarınızın geçmiş ve yaklaşan aşıları.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Yaklaşan Aşılar</h2>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Evcil Hayvan</th><th scope="col">Aşı</th><th scope="col">Sonraki Doz</th><th scope="col">Durum</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pamuk</td><td>Karma aşı</td><td>15.12.2026</td><td><span class="status wait">Yaklaşıyor</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel">
+<div class="panel-title">
+<h2>Aşı Geçmişi</h2>
+</div>
+<div class="filters">
+<div class="field"><label for="f-6778621045410824500">Evcil Hayvan</label><select id="f-6778621045410824500" class="form-select"><option>Tümü</option><option>Pamuk</option><option>Misket</option></select>
+</div><button type="button" class="btn btn-outline-secondary" disabled>Filtrele</button>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Evcil Hayvan</th><th scope="col">Aşı Adı</th><th scope="col">Yapıldığı Tarih</th><th scope="col">Bir Sonraki Doz</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pamuk</td><td>Karma aşı</td><td>15.12.2025</td><td>15.12.2026</td>
+</tr>
+<tr><td>Misket</td><td>Kuduz aşısı</td><td>04.10.2026</td><td>04.10.2027</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

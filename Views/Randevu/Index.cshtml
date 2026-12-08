@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Randevular";
+    Layout = "_AdminLayout";
+    ViewData["Menu"] = "randevu";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Randevular</h1>
+<p>Kayıtları görüntüleme ve yönetim ekranı.</p>
+</div>
+<div class="actions"><a class="btn btn-primary" asp-controller="Randevu" asp-action="Create">+ Yeni Randevu</a>
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Kayıt Listesi</h2>
+</div>
+<div class="filters">
+<div class="field"><label for="f-4322227721506159983">Tarih</label><input id="f-4322227721506159983" class="form-control" type="date">
+</div>
+<div class="field"><label for="f-7997050907613051589">Durum</label><select id="f-7997050907613051589" class="form-select"><option>Tümü</option><option>Bekliyor</option><option>Onaylandı</option><option>Reddedildi</option><option>Tamamlandı</option></select>
+</div><button type="button" class="btn btn-outline-secondary" disabled>Filtrele</button>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Evcil Hayvan</th><th scope="col">Hizmet</th><th scope="col">Veteriner</th><th scope="col">Tarih / Saat</th><th scope="col">Durum</th><th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pamuk</td><td>Genel muayene</td><td>Dr. Elif Kaya</td><td>08.12.2026 · 10:00</td><td><span class="status wait">Bekliyor</span></td><td>
+<div class="actions"><a asp-controller="Randevu" asp-action="Details">Detay</a><a asp-controller="Randevu" asp-action="Edit">Düzenle</a><a class="danger" asp-controller="Randevu" asp-action="Delete">Sil</a>
+</div></td>
+</tr>
+<tr><td>Badem</td><td>Diş temizliği</td><td>Dr. Mert Yılmaz</td><td>08.12.2026 · 11:30</td><td><span class="status ok">Onaylandı</span></td><td><span class="muted">Örnek satır</span></td>
+</tr>
+<tr><td>Pamuk</td><td>Aşı uygulaması</td><td>Dr. Elif Kaya</td><td>15.11.2026 · 14:00</td><td><span class="status done">Tamamlandı</span></td><td><span class="muted">Örnek satır</span></td>
+</tr>
+<tr><td>Badem</td><td>Genel muayene</td><td>Dr. Deniz Arslan</td><td>10.11.2026 · 09:00</td><td><span class="status no">Reddedildi</span></td><td><span class="muted">Örnek satır</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

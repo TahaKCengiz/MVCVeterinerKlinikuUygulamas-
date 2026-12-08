@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Aşı Kaydı Detayı";
+    Layout = "_AdminLayout";
+    ViewData["Menu"] = "asi";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Aşı Kaydı Detayı</h1>
+<p>Örnek kaydın ayrıntıları.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Kayıt Bilgileri</h2>
+</div><dl class="detail-grid">
+<div><dt>Evcil Hayvan</dt><dd>Pamuk</dd>
+</div>
+<div><dt>Aşı Adı</dt><dd>Karma aşı</dd>
+</div>
+<div><dt>Yapıldığı Tarih</dt><dd>2025-12-15</dd>
+</div>
+<div><dt>Bir Sonraki Doz Tarihi</dt><dd>2026-12-15</dd>
+</div></dl>
+<div class="actions form-foot"><a class="btn btn-outline-secondary" asp-controller="Asi" asp-action="Edit">Düzenle</a><a class="btn btn-outline-secondary" asp-controller="Asi" asp-action="Index">Listeye Dön</a>
+</div>
+</section>

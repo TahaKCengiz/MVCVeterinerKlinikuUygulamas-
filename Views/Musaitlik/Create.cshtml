@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Müsaitlik Saati";
+    Layout = "_AdminLayout";
+    ViewData["Menu"] = "musaitlik";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Müsaitlik Saati Ekle</h1>
+<p>Hekim ve zaman aralığı giriş ekranı.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel wide-form">
+<div class="form-grid">
+<div class="field"><label for="f-3844479070666205340">Veteriner Hekim</label><select id="f-3844479070666205340" class="form-select"><option selected>Seçiniz</option><option>Dr. Elif Kaya</option><option>Dr. Mert Yılmaz</option><option>Dr. Deniz Arslan</option></select>
+</div>
+<div class="field"><label for="f-5366720654049660616">Gün</label><select id="f-5366720654049660616" class="form-select"><option selected>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option></select>
+</div>
+<div class="field"><label for="f-8226512445737548040">Başlangıç</label><input id="f-8226512445737548040" class="form-control" type="time">
+</div>
+<div class="field"><label for="f-4634884252585340918">Bitiş</label><input id="f-4634884252585340918" class="form-control" type="time">
+</div>
+</div>
+<div class="actions form-foot"><button type="button" class="btn btn-primary" disabled>Kaydet</button><a class="btn btn-outline-secondary" asp-controller="Musaitlik" asp-action="Index">Vazgeç</a>
+</div>
+</section>

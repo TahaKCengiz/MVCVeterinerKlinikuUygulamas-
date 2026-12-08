@@ -1,0 +1,19 @@
+@{
+    Layout = "_BaseLayout";
+}
+<div class="workspace">
+<aside class="sidebar"><partial name="_Brand" />
+<nav aria-label="Panel menüsü">
+<div class="nav-label">Üye · Hayvan Sahibi paneli</div><a asp-controller="Uye" asp-action="Index" class="side-link @(ViewData["Menu"] as string == "uye" ? "active" : "")" aria-current="@(ViewData["Menu"] as string == "uye" ? "page" : null)"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg></span>Genel Bakış</a><a asp-controller="Uye" asp-action="Hayvan" class="side-link @(ViewData["Menu"] as string == "uye-hayvan" ? "active" : "")" aria-current="@(ViewData["Menu"] as string == "uye-hayvan" ? "page" : null)"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-3 0-7 4-7 7 0 2 2 3 4 2l3-1 3 1c2 1 4 0 4-2 0-3-4-7-7-7Z"/><ellipse cx="4" cy="9" rx="2" ry="3"/><ellipse cx="9" cy="5" rx="2" ry="3"/><ellipse cx="15" cy="5" rx="2" ry="3"/><ellipse cx="20" cy="9" rx="2" ry="3"/></svg></span>Evcil Hayvanlarım</a><a asp-controller="Uye" asp-action="Randevu" class="side-link @(ViewData["Menu"] as string == "uye-randevu" ? "active" : "")" aria-current="@(ViewData["Menu"] as string == "uye-randevu" ? "page" : null)"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 4h3"/></svg></span>Randevularım</a><a asp-controller="Uye" asp-action="Asi" class="side-link @(ViewData["Menu"] as string == "uye-asi" ? "active" : "")" aria-current="@(ViewData["Menu"] as string == "uye-asi" ? "page" : null)"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 18 2-2m-5 5 3-3m2-2 7-7m-5-3 8 8M14 4l6 6m-2-8 4 4M7 11l6 6"/></svg></span>Aşı Takvimi</a><a asp-controller="Uye" asp-action="Muayene" class="side-link @(ViewData["Menu"] as string == "uye-muayene" ? "active" : "")" aria-current="@(ViewData["Menu"] as string == "uye-muayene" ? "page" : null)"><span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg></span>Muayene Geçmişi</a>
+</nav>
+<div class="side-bottom"><a class="side-link" asp-controller="Home" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6m4-13 5 5-5 5m5-5H9"/></svg> Ana Sayfaya Dön</a><a class="side-link" asp-controller="Account" asp-action="Login">Rol ekranları</a>
+</div>
+</aside>
+<div class="main-area">
+<header class="appbar"><span class="muted">VetKlinik / Üye · Hayvan Sahibi paneli</span><span class="role-tag">Üye · Hayvan Sahibi · Taslak</span>
+</header>
+<main class="app-content">
+    @RenderBody()
+</main>
+</div>
+</div>

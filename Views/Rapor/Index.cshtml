@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Raporlar";
+    Layout = "_AdminLayout";
+    ViewData["Menu"] = "rapor";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Raporlar</h1>
+<p>Hizmet türüne göre örnek randevu ve ciro raporu.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Rapor Filtreleri</h2>
+</div>
+<div class="filters">
+<div class="field"><label for="f-4553274405030269015">Başlangıç Tarihi</label><input id="f-4553274405030269015" class="form-control" type="date" value="2026-12-01">
+</div>
+<div class="field"><label for="f-4791930955737744182">Bitiş Tarihi</label><input id="f-4791930955737744182" class="form-control" type="date" value="2026-12-07">
+</div>
+<div class="field"><label for="f-3922886047609346249">Hizmet</label><select id="f-3922886047609346249" class="form-select"><option>Tümü</option><option>Genel muayene</option><option>Aşı uygulaması</option><option>Kısırlaştırma</option><option>Diş temizliği</option><option>Tıraş ve bakım</option><option>Dermatoloji muayenesi</option></select>
+</div><button type="button" class="btn btn-outline-secondary" disabled>Filtrele</button>
+</div>
+</section>
+<div class="metrics">
+<div class="metric">
+<div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h3m4 0h3m-10 4h3"/></svg>
+</div>
+<div class="value">18</div><strong>Randevu sayısı</strong><br><small>Örnek toplam</small>
+</div>
+<div class="metric">
+<div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>
+</div>
+<div class="value">12</div><strong>Tamamlanan</strong><br><small>Örnek toplam</small>
+</div>
+<div class="metric">
+<div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M8 16v-5m5 5V6m5 10v-8"/></svg>
+</div>
+<div class="value">₺ 7.350</div><strong>Örnek ciro</strong><br><small>Sabit örnek değer</small>
+</div>
+<div class="metric">
+<div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+</div>
+<div class="value">3</div><strong>Hizmet türü</strong><br><small>Örnek rapor</small>
+</div>
+</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Hizmet Bazlı Rapor</h2>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Hizmet</th><th scope="col">Randevu Sayısı</th><th scope="col">Tamamlanan</th><th scope="col">Ciro</th><th scope="col">Dağılım</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Genel muayene</td><td>8</td><td>6</td><td>₺ 3.900</td><td>
+<div class="bar"><span style="width:44%"></span>
+</div></td>
+</tr>
+<tr><td>Aşı uygulaması</td><td>7</td><td>5</td><td>₺ 2.250</td><td>
+<div class="bar"><span style="width:39%"></span>
+</div></td>
+</tr>
+<tr><td>Diş temizliği</td><td>3</td><td>1</td><td>₺ 1.200</td><td>
+<div class="bar"><span style="width:17%"></span>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="subtext mt-3">Sabit örnek veriler; REST API bağlantısı veya hesaplama yoktur.</p>
+</section>

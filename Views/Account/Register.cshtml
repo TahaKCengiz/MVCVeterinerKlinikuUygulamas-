@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Üye Ol";
+    Layout = "_Layout";
+}
+
+<div class="auth">
+<section class="panel">
+<div class="eyebrow">Yeni hesap</div>
+<h1>Üye Ol</h1>
+<p class="muted">Hayvan sahibi kayıt ekranı.</p>
+<div class="field"><label for="f-2430052770701827980">Ad Soyad</label><input id="f-2430052770701827980" class="form-control" type="text">
+</div>
+<div class="field"><label for="f-8253492267489473408">E-posta</label><input id="f-8253492267489473408" class="form-control" type="email">
+</div>
+<div class="field"><label for="f-6937628931806438407">Telefon</label><input id="f-6937628931806438407" class="form-control" type="tel">
+</div>
+<div class="field"><label for="f-4485408086236090422">Şifre</label><input id="f-4485408086236090422" class="form-control" type="password">
+</div>
+<div class="field"><label for="f-8774670734737672515">Şifre Tekrar</label><input id="f-8774670734737672515" class="form-control" type="password">
+</div><button type="button" class="btn btn-primary" disabled>Hesap Oluştur</button>
+<p class="public-note">Hesabınız var mı? <a asp-controller="Account" asp-action="Login">Giriş yapın</a>.</p>
+</section>
+</div>

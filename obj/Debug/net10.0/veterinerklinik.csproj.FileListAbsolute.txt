@@ -15,12 +15,12 @@ D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\veterinerklinik.csp
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\veterinerklinik.MvcApplicationPartsAssemblyInfo.cache
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\veterinerklinik.RazorAssemblyInfo.cache
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\veterinerklinik.RazorAssemblyInfo.cs
+D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\veterinerklinik.sourcelink.json
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\rjimswa.dswa.cache.json
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
-D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\scopedcss\bundle\veterinerklinik.styles.css
-D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\scopedcss\projectbundle\veterinerklinik.bundle.scp.css
+D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\2al1zx14ih-{0}-i129ffr73z-i129ffr73z.gz
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\2y34ceke3g-{0}-b9sayid5wm-b9sayid5wm.gz
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\btuy515b7u-{0}-61n19gt1b8-61n19gt1b8.gz
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\fmauqcogn8-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
@@ -83,8 +83,6 @@ D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\yt28ldcx
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\07n6b3uj2u-{0}-muycvpuwrr-muycvpuwrr.gz
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\rt5t13slth-{0}-87fc7y1x7t-87fc7y1x7t.gz
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\22mg36unm6-{0}-mlv21k5csn-mlv21k5csn.gz
-D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\e248szi4d2-{0}-8wrir77r86-8wrir77r86.gz
-D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\compressed\paaeuf723p-{0}-8wrir77r86-8wrir77r86.gz
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\staticwebassets.build.json
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\staticwebassets.build.json.cache
 D:\Suan Ugrasilan\WebProje\veterinerklinik\obj\Debug\net10.0\staticwebassets.development.json

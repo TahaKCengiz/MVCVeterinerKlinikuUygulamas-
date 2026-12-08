@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+    Layout = "_VeterinerLayout";
+    ViewData["Menu"] = "hekim-asi";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Aşı Kayıtları</h1>
+<p>Kayıtları görüntüleme ve yönetim ekranı.</p>
+</div>
+<div class="actions"><a class="btn btn-primary" asp-controller="Hekim" asp-action="AsiCreate">+ Yeni Aşı Kaydı</a>
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Kayıt Listesi</h2>
+</div>
+<div class="filters">
+<div class="field"><label for="f-4065877736465118284">Ara</label><input id="f-4065877736465118284" class="form-control" type="text">
+</div>
+<div class="field"><label for="f-4908961363224862299">Filtre</label><select id="f-4908961363224862299" class="form-select"><option>Tümü</option><option>Örnek kayıtlar</option></select>
+</div><button type="button" class="btn btn-outline-secondary" disabled>Filtrele</button>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Evcil Hayvan</th><th scope="col">Aşı</th><th scope="col">Yapıldığı Tarih</th><th scope="col">Sonraki Doz</th><th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pamuk</td><td>Karma aşı</td><td>15.12.2025</td><td>15.12.2026</td><td>
+<div class="actions"><a asp-controller="Hekim" asp-action="AsiDetails">Detay</a><a asp-controller="Hekim" asp-action="AsiEdit">Düzenle</a><a class="danger" asp-controller="Hekim" asp-action="AsiDelete">Sil</a>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

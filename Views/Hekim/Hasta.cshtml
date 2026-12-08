@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Hastalarım";
+    Layout = "_VeterinerLayout";
+    ViewData["Menu"] = "hekim-hasta";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Hastalarım</h1>
+<p>Hekime ait örnek hasta kayıtları.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Hasta Listesi</h2>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Evcil Hayvan</th><th scope="col">Tür / Irk</th><th scope="col">Hayvan Sahibi</th><th scope="col">Kilo</th><th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pamuk</td><td>Kedi / British Shorthair</td><td>Ayşe Demir</td><td>4,2 kg</td><td><a asp-controller="Hekim" asp-action="HastaDetails">Detay</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Evcil Hayvanlar";
+    Layout = "_AdminLayout";
+    ViewData["Menu"] = "hasta";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Evcil Hayvanlar</h1>
+<p>Kayıtları görüntüleme ve yönetim ekranı.</p>
+</div>
+<div class="actions"><a class="btn btn-primary" asp-controller="EvcilHayvan" asp-action="Create">+ Yeni Evcil Hayvan</a>
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Kayıt Listesi</h2>
+</div>
+<div class="filters">
+<div class="field"><label for="f-4065877736465118284">Ara</label><input id="f-4065877736465118284" class="form-control" type="text">
+</div>
+<div class="field"><label for="f-4908961363224862299">Filtre</label><select id="f-4908961363224862299" class="form-select"><option>Tümü</option><option>Örnek kayıtlar</option></select>
+</div><button type="button" class="btn btn-outline-secondary" disabled>Filtrele</button>
+</div>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th scope="col">Hayvan</th><th scope="col">Tür / Irk</th><th scope="col">Sahip</th><th scope="col">Kilo</th><th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pamuk</td><td>Kedi / British Shorthair</td><td>Ayşe Demir</td><td>4,2 kg</td><td>
+<div class="actions"><a asp-controller="EvcilHayvan" asp-action="Details">Detay</a><a asp-controller="EvcilHayvan" asp-action="Edit">Düzenle</a><a class="danger" asp-controller="EvcilHayvan" asp-action="Delete">Sil</a>
+</div></td>
+</tr>
+<tr><td>Badem</td><td>Köpek / Golden Retriever</td><td>Can Aydın</td><td>22 kg</td><td><span class="muted">Örnek satır</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

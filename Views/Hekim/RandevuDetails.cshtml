@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Randevu Detayı";
+    Layout = "_VeterinerLayout";
+    ViewData["Menu"] = "hekim-randevu";
+}
+
+<div class="page-head">
+<div>
+<div class="eyebrow">Veteriner kliniği</div>
+<h1>Randevu Detayı</h1>
+<p>Randevu değerlendirme ekranı.</p>
+</div>
+<div class="actions">
+</div>
+</div>
+<div class="notice">Arayüz ön izlemesi · Örnek veriler gösterilir; işlemler ve veri kaydı etkin değildir.</div>
+<section class="panel">
+<div class="panel-title">
+<h2>Randevu Bilgileri</h2>
+</div><dl class="detail-grid">
+<div><dt>Evcil Hayvan</dt><dd>Pamuk</dd>
+</div>
+<div><dt>Hayvan Sahibi</dt><dd>Ayşe Demir</dd>
+</div>
+<div><dt>Hizmet</dt><dd>Genel muayene</dd>
+</div>
+<div><dt>Hekim</dt><dd>Dr. Elif Kaya</dd>
+</div>
+<div><dt>Tarih / Saat</dt><dd>08.12.2026 · 10:00</dd>
+</div>
+<div><dt>Süre</dt><dd>30 dakika</dd>
+</div>
+<div><dt>Ücret</dt><dd>₺ 650</dd>
+</div>
+<div><dt>Durum</dt><dd><span class="status wait">Bekliyor</span></dd>
+</div></dl>
+<div class="actions form-foot"><button type="button" class="btn btn-primary" disabled>Onayla</button><button type="button" class="btn btn-outline-danger" disabled>Reddet</button><a class="btn btn-outline-secondary" asp-controller="Hekim" asp-action="Randevu">Listeye Dön</a>
+</div>
+</section>
