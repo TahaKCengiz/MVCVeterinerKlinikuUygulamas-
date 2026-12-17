@@ -85,14 +85,3 @@ MCP adresi: `http://localhost:5180/mcp`
 
 Araçlar Akıllı Asistan sayfasından kullanılmak üzere hazırlanmıştır. MVC, API ve MCP ortak servis katmanını kullanır. MCP Inspector ile Streamable HTTP üzerinden, üye oturumuyla test edilebilir (`npx @modelcontextprotocol/inspector`). Ücretli API anahtarı gerekmez.
 
-## Test ve güvenlik
-
-SQLite ve kaynak kodu kontrollerinde 8/8 test başarılıdır. .NET SDK bulunmadığından derleme ve canlı MVC, REST API, MCP testleri henüz doğrulanmamıştır. Başlangıç migration'ı elle hazırlanmıştır; EF model snapshot'ı henüz yoktur.
-
-```bash
-python tests/check_source.py
-python tests/e2e.py
-```
-
-Yerel veritabanı, oturum anahtarları ve gizli yapılandırmalar `.gitignore` ile depo dışında tutulur. Gerçek şifreler ve API anahtarları depoya eklenmemelidir. Varsayılan admin hesabı yalnızca yerel ödev değerlendirmesi içindir.
-
