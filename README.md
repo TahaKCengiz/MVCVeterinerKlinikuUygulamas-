@@ -12,7 +12,7 @@ PetVet tek klinik için geliştirilen Türkçe bir ASP.NET Core MVC dönem proje
 ## Başlatma (Windows)
 
 1. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) yükle. Visual Studio kullanacaksan .NET 10 destekleyen güncel sürüm ve ASP.NET / web geliştirme iş yükü kurulu olmalı.
-2. ZIP dosyasının tamamını bir klasöre çıkar. `PetVet.sln` ya da `PetVet.csproj` dosyasını aç. Alternatif: `Baslat.bat` dosyasına çift tıkla.
+2. ZIP dosyasının tamamını bir klasöre çıkar. `PetVet.sln` ya da `PetVet.csproj` dosyasını aç.
 3. NuGet paketleri ilk çalıştırmada internet üzerinden indirilir. Bootstrap 5 ve jQuery dosyaları yerel olarak projeye dahil edilmiştir.
 4. `http://localhost:5180` adresini aç. Terminalden başlatmak için proje klasöründe:
 
