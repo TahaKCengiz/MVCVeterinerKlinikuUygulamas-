@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 namespace PetVet.Models;
 public class GirisForm {
@@ -8,7 +9,7 @@ public class GirisForm {
 public class KayitForm {
     [Required(ErrorMessage="Ad soyad gerekli."), StringLength(100), Display(Name="Ad soyad")] public string AdSoyad { get; set; } = "";
     [Required(ErrorMessage="E-posta gerekli."), EmailAddress(ErrorMessage="Geçerli e-posta girin.")] public string Email { get; set; } = "";
-    [Required(ErrorMessage="Şifre gerekli."), StringLength(100, MinimumLength=8, ErrorMessage="Şifre en az 8 karakter olmalı."), DataType(DataType.Password), Display(Name="Şifre")] public string Sifre { get; set; } = "";
+    [Required(ErrorMessage="Şifre gerekli."), StringLength(100, MinimumLength=8, ErrorMessage="Şifre en az 8 karakter olmalı."), RegularExpression(@".*[0-9].*", ErrorMessage="Şifre en az bir rakam içermeli."), DataType(DataType.Password), Display(Name="Şifre")] public string Sifre { get; set; } = "";
     [Required(ErrorMessage="Şifre tekrarı gerekli."), Compare(nameof(Sifre),ErrorMessage="Şifreler uyuşmuyor."), DataType(DataType.Password), Display(Name="Şifre tekrar")] public string SifreTekrar { get; set; } = "";
     public string? ReturnUrl { get; set; }
 }
@@ -19,7 +20,7 @@ public class HayvanForm {
     [Required(ErrorMessage="Irk gerekli."), StringLength(80)] public string Irk { get; set; } = "";
     [Required(ErrorMessage="Cinsiyet gerekli."), StringLength(20)] public string Cinsiyet { get; set; } = "";
     [Required(ErrorMessage="Doğum tarihi gerekli."), DataType(DataType.Date), Display(Name="Doğum tarihi")] public DateTime? DogumTarihi { get; set; }
-    [Range(typeof(decimal),"0.01","500",ParseLimitsInInvariantCulture=true,ErrorMessage="Kilo 0,01–500 kg arasında olmalı.")] public decimal Kilo { get; set; }
+    [ModelBinder(BinderType=typeof(TurkceOndalikBinder)), Range(typeof(decimal),"0.01","500",ParseLimitsInInvariantCulture=true,ErrorMessage="Kilo 0,01–500 kg arasında olmalı.")] public decimal Kilo { get; set; }
     public IFormFile? Fotograf { get; set; } public string? ReturnUrl { get; set; }
 }
 public class HekimForm {
@@ -32,7 +33,7 @@ public class TedaviForm {
     public int Id { get; set; }
     [Required(ErrorMessage="Tedavi adı gerekli."), StringLength(100)] public string Ad { get; set; } = "";
     [Required(ErrorMessage="Açıklama gerekli."), StringLength(1000)] public string Aciklama { get; set; } = "";
-    [Range(typeof(decimal),"0","1000000", ParseLimitsInInvariantCulture=true, ErrorMessage="Geçerli ücret girin.")] public decimal Ucret { get; set; }
+    [ModelBinder(BinderType=typeof(TurkceOndalikBinder)), Range(typeof(decimal),"0","1000000", ParseLimitsInInvariantCulture=true, ErrorMessage="Geçerli ücret girin.")] public decimal Ucret { get; set; }
     [Range(1,720,ErrorMessage="Süre 1–720 dakika arasında olmalı.")] public int Sure { get; set; } public int[] HekimIds { get; set; } = [];
 }
 public class RandevuForm {

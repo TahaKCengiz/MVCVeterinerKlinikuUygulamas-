@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 using PetVet.Data;
 using PetVet.Models;
 using PetVet.Services;
@@ -17,12 +16,10 @@ builder.Services.AddControllersWithViews(o=>{
     o.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(f=>$"{f} sayısal olmalıdır.");
     o.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_=>"Bu alan zorunludur.");
 });
-builder.Services.AddDbContext<PetVetDb>(o=>o.UseSqlite(builder.Configuration.GetConnectionString("Default"))
-    // İlk migration elle yazılmış SQL içerir; model snapshot dotnet ef ile oluşturulabilir.
-    .ConfigureWarnings(w=>w.Ignore(RelationalEventId.PendingModelChangesWarning)));
+builder.Services.AddDbContext<PetVetDb>(o=>o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddIdentity<Kullanici,IdentityRole>(o=>{
     o.Password.RequiredLength=8; o.Password.RequireDigit=true; o.Password.RequireUppercase=false; o.Password.RequireLowercase=false; o.Password.RequireNonAlphanumeric=false;
-    o.Stores.SchemaVersion=IdentitySchemaVersions.Version1; o.User.RequireUniqueEmail=true; o.Lockout.MaxFailedAccessAttempts=5; o.Lockout.DefaultLockoutTimeSpan=TimeSpan.FromMinutes(5);
+    o.Stores.SchemaVersion=IdentitySchemaVersions.Version1; o.Stores.MaxLengthForKeys=0; o.User.RequireUniqueEmail=true; o.Lockout.MaxFailedAccessAttempts=5; o.Lockout.DefaultLockoutTimeSpan=TimeSpan.FromMinutes(5);
 }).AddEntityFrameworkStores<PetVetDb>().AddDefaultTokenProviders();
 builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath,"App_Data","keys")));
 builder.Services.AddSingleton<SqliteTicketStore>();

@@ -1,0 +1,2 @@
+@model List<CalismaSaati>
+<section class="section-block hours-block"><div><div class="eyebrow">ZİYARET BİLGİLERİ</div><h2>Klinik çalışma saatleri</h2><p>Randevular hekimin müsaitliğine göre planlanır.</p></div><dl class="hours-list">@foreach(var s in Model){<div><dt>@KlinikServisi.Gun(s.Gun)</dt><dd>@(s.Acik?$"{KlinikServisi.Saat(s.Baslangic)} – {KlinikServisi.Saat(s.Bitis)}":"Kapalı")</dd></div>}</dl></section>

@@ -1,5 +1,5 @@
 """.NET gerektirmeyen gerçek SQLite ve kaynak kontrolleri. MVC testi değildir."""
-import base64, hashlib, hmac, json, sqlite3, struct, subprocess, tempfile, unittest, xml.etree.ElementTree as ET
+import base64, hashlib, hmac, json, re, sqlite3, struct, subprocess, tempfile, unittest, xml.etree.ElementTree as ET
 from pathlib import Path
 from seed_database import create
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,6 +23,23 @@ class Check(unittest.TestCase):
     def test_migration_and_config(self):
         self.assertEqual(self.db.execute('SELECT MigrationId FROM __EFMigrationsHistory').fetchone()[0],'20261217000100_Initial')
         self.assertEqual(ET.parse(ROOT/'PetVet.csproj').findtext('.//TargetFramework'),'net10.0');self.assertTrue(json.loads((ROOT/'appsettings.json').read_text())['ConnectionStrings']['Default'].startswith('Data Source='))
+    def test_snapshot_schema_source(self):
+        snapshot=(ROOT/'Migrations/PetVetDbModelSnapshot.cs').read_text()
+        tables=re.findall(r'b\.ToTable\("([^"]+)"',snapshot)
+        actual={x[0] for x in self.db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}-{ '__EFMigrationsHistory' }
+        self.assertEqual(set(tables),actual)
+        for block in re.findall(r'modelBuilder\.Entity\("[^"]+", b =>\s*\{(.*?)\}\);',snapshot,re.S):
+            table=re.search(r'b\.ToTable\("([^"]+)"',block)
+            if not table:continue
+            columns=set(re.findall(r'b\.Property<[^>]+>\("([^"]+)"\)',block))
+            self.assertEqual(columns,{x[1] for x in self.db.execute(f'PRAGMA table_info({table[1]})')},table[1])
+        self.assertNotIn('PendingModelChangesWarning',(ROOT/'Program.cs').read_text())
+    def test_validation_and_component_source(self):
+        self.assertIn('TurkceOndalikBinder',(ROOT/'Models/Forms.cs').read_text())
+        for name in ['_Layout','_GirisLayout','_PanelLayout']:
+            self.assertIn('_ValidationScriptsPartial',(ROOT/f'Views/Shared/{name}.cshtml').read_text())
+        self.assertIn('Component.InvokeAsync("KlinikSaatleri")',(ROOT/'Views/Home/Index.cshtml').read_text())
+        self.assertTrue((ROOT/'Views/Shared/Components/KlinikSaatleri/Default.cshtml').is_file())
     def test_reminder_database_constraints(self):
         user=self.db.execute('SELECT Id FROM AspNetUsers').fetchone()[0]
         pet=self.db.execute('INSERT INTO Hayvanlar(SahipId,Ad,Tur,Irk,Cinsiyet,DogumTarihi,Kilo) VALUES(?,?,?,?,?,?,?)',(user,'Pamuk','Kedi','Tekir','Dişi','2020-01-01','3.0')).lastrowid

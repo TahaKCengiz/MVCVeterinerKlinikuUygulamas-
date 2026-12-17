@@ -1,0 +1,11 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@if (System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath ?? System.IO.Path.Combine(Env.ContentRootPath, "wwwroot"), "lib/jquery.validate.min.js")) && System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath ?? System.IO.Path.Combine(Env.ContentRootPath, "wwwroot"), "lib/jquery.validate.unobtrusive.min.js")))
+{
+    <script src="~/lib/jquery.validate.min.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery.validate.unobtrusive.min.js" asp-append-version="true"></script>
+}
+else
+{
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.21.0/dist/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+}

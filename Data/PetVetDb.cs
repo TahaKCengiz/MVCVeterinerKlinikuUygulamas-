@@ -9,6 +9,7 @@ public class PetVetDb(DbContextOptions<PetVetDb> options) : IdentityDbContext<Ku
     public DbSet<AsiHatirlatma> AsiHatirlatmalari => Set<AsiHatirlatma>();
     protected override void OnModelCreating(ModelBuilder b) {
         base.OnModelCreating(b);
+        b.Entity<AsiHatirlatma>().ToTable(t=>t.HasCheckConstraint("CK_AsiHatirlatmalari_PeriyotAy", "PeriyotAy BETWEEN 1 AND 24"));
         b.Entity<AsiHatirlatma>().HasOne(x=>x.Hayvan).WithMany(x=>x.AsiHatirlatmalari).OnDelete(DeleteBehavior.Cascade);
         b.Entity<HekimTedavi>().HasKey(x=>new{x.HekimId,x.TedaviId}); b.Entity<HekimUzmanlik>().HasKey(x=>new{x.HekimId,x.UzmanlikId});
         b.Entity<Hekim>().HasIndex(x=>x.KullaniciId).IsUnique();

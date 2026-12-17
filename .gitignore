@@ -51,3 +51,7 @@ Thumbs.db
 *.zip
 *.rar
 SABIS*.txt
+
+# Sabit sürümde indirilebilen üçüncü taraf doğrulama kütüphaneleri
+wwwroot/lib/jquery.validate.min.js
+wwwroot/lib/jquery.validate.unobtrusive.min.js
