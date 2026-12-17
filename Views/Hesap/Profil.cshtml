@@ -1,0 +1,3 @@
+@model Kullanici
+@{ViewData["Title"]="Profilim";}
+<div class="page-heading"><h1>Profilim</h1></div><section class="form-card"><div class="doctor-initial mb-3">@Model.AdSoyad[..1].ToUpper()</div><dl class="detail-list"><dt>Ad soyad</dt><dd>@Model.AdSoyad</dd><dt>Kullanıcı adı</dt><dd>@Model.UserName</dd><dt>E-posta</dt><dd>@Model.Email</dd><dt>Rol</dt><dd>@(User.IsInRole("Admin")?"Admin":User.IsInRole("Veteriner")?"Veteriner":"Üye")</dd></dl></section>

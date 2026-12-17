@@ -1,22 +1,20 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
-namespace veterinerklinik.Controllers;
-
-// Yalnızca arayüz sayfalarını görüntülemek için.
-public class HekimController : Controller
-{
-    public IActionResult Index() => View();
-    public IActionResult Asi() => View();
-    public IActionResult AsiCreate() => View();
-    public IActionResult AsiDelete() => View();
-    public IActionResult AsiDetails() => View();
-    public IActionResult AsiEdit() => View();
-    public IActionResult Hasta() => View();
-    public IActionResult HastaDetails() => View();
-    public IActionResult MuayeneNotu() => View();
-    public IActionResult Musaitlik() => View();
-    public IActionResult MusaitlikCreate() => View();
-    public IActionResult MusaitlikEdit() => View();
-    public IActionResult Randevu() => View();
-    public IActionResult RandevuDetails() => View();
+using Microsoft.EntityFrameworkCore;
+using PetVet.Data;
+using PetVet.Models;
+using PetVet.Services;
+namespace PetVet.Controllers;
+[Authorize(Roles="Veteriner")]
+public class HekimController(PetVetDb db,KlinikServisi service):Controller {
+    async Task<int> HekimId()=>await db.Hekimler.Where(x=>x.KullaniciId==User.FindFirstValue(ClaimTypes.NameIdentifier)&&x.Aktif).Select(x=>x.Id).SingleOrDefaultAsync();
+    public async Task<IActionResult> Index(string? filtre){var h=await HekimId();if(h==0)return Forbid();var q=service.Randevular().Where(x=>x.HekimId==h);q=filtre switch{"bekleyen"=>q.Where(x=>x.Durum==Durum.Bekliyor),"onaylanan"=>q.Where(x=>x.Durum==Durum.Onaylandi),"gecmis"=>q.Where(x=>x.Durum==Durum.Tamamlandi||x.Durum==Durum.IptalEdildi||x.Durum==Durum.Reddedildi),_=>q};ViewBag.Filtre=filtre;return View(await q.OrderByDescending(x=>x.Baslangic).ToListAsync());}
+    [HttpPost] public async Task<IActionResult> DurumGuncelle(int id,Durum hedef){var h=await HekimId();if(h==0)return Forbid();if(hedef!=Durum.Onaylandi&&hedef!=Durum.Reddedildi&&hedef!=Durum.Tamamlandi)return BadRequest();if(!await db.Randevular.AnyAsync(x=>x.Id==id&&x.HekimId==h))return NotFound();var result=await service.DurumDegistir(id,hedef,h);TempData[result.Basarili?"Mesaj":"Hata"]=result.Mesaj;return RedirectToAction(nameof(Index));}
+    [HttpGet] public async Task<IActionResult> Muayene(int id){var h=await HekimId();if(h==0)return Forbid();var row=await service.Randevular().FirstOrDefaultAsync(x=>x.Id==id&&x.HekimId==h);if(row==null)return NotFound();if(row.Durum!=Durum.Tamamlandi)return BadRequest();return View(row);}
+    [HttpPost] public async Task<IActionResult> Muayene(int id,string? not){var h=await HekimId();if(h==0)return Forbid();var row=await service.Randevular().FirstOrDefaultAsync(x=>x.Id==id&&x.HekimId==h);if(row==null)return NotFound();if(row.Durum!=Durum.Tamamlandi)return BadRequest();if(string.IsNullOrWhiteSpace(not)||not.Length>4000){ModelState.AddModelError("","Muayene notu 1–4000 karakter olmalıdır.");return View(row);}row.MuayeneNotu=not.Trim();await db.SaveChangesAsync();TempData["Mesaj"]="Muayene notu kaydedildi.";return RedirectToAction(nameof(Index));}
+    public async Task<IActionResult> Asilar(int hayvanId=0){var h=await HekimId();if(h==0)return Forbid();if(hayvanId>0&&!await db.Randevular.AnyAsync(x=>x.HekimId==h&&x.HayvanId==hayvanId&&x.Durum==Durum.Tamamlandi))return NotFound();ViewBag.HayvanId=hayvanId;ViewBag.Hayvanlar=await db.Hayvanlar.Where(x=>x.Randevular.Any(r=>r.HekimId==h&&r.Durum==Durum.Tamamlandi)).OrderBy(x=>x.Ad).ToListAsync();return View(await db.Asilar.Include(x=>x.Hayvan).Where(x=>x.HekimId==h&&(hayvanId==0||x.HayvanId==hayvanId)).OrderByDescending(x=>x.Tarih).ToListAsync());}
+    [HttpGet] public async Task<IActionResult> Asi(int id=0,int hayvanId=0){var h=await HekimId();if(h==0)return Forbid();if(id>0){var a=await db.Asilar.Include(x=>x.Hayvan).FirstOrDefaultAsync(x=>x.Id==id&&x.HekimId==h);if(a==null)return NotFound();ViewBag.Hayvan=a.Hayvan.Ad;return View(new AsiForm{Id=id,HayvanId=a.HayvanId,Ad=a.Ad,Tarih=a.Tarih,SonrakiTarih=a.SonrakiTarih});}var pet=await db.Hayvanlar.FirstOrDefaultAsync(x=>x.Id==hayvanId&&x.Randevular.Any(r=>r.HekimId==h&&r.Durum==Durum.Tamamlandi));if(pet==null)return NotFound();ViewBag.Hayvan=pet.Ad;return View(new AsiForm{HayvanId=hayvanId,Tarih=KlinikServisi.Simdi.Date,SonrakiTarih=KlinikServisi.Simdi.Date.AddMonths(1)});}
+    [HttpPost] public async Task<IActionResult> Asi(AsiForm f){var h=await HekimId();if(h==0)return Forbid();var pet=await db.Hayvanlar.FirstOrDefaultAsync(x=>x.Id==f.HayvanId&&x.Randevular.Any(r=>r.HekimId==h&&r.Durum==Durum.Tamamlandi));if(pet==null)return NotFound();var a=f.Id==0?new AsiKaydi{HekimId=h,HayvanId=f.HayvanId}:await db.Asilar.FirstOrDefaultAsync(x=>x.Id==f.Id&&x.HekimId==h&&x.HayvanId==f.HayvanId);if(a==null)return NotFound();if(f.Tarih>KlinikServisi.Simdi.Date||f.SonrakiTarih<=f.Tarih)ModelState.AddModelError("","Uygulama tarihi gelecekte olamaz; sonraki doz uygulamadan sonra olmalı.");if(!ModelState.IsValid){ViewBag.Hayvan=pet.Ad;return View(f);}a.Ad=f.Ad.Trim();a.Tarih=f.Tarih!.Value.Date;a.SonrakiTarih=f.SonrakiTarih!.Value.Date;if(f.Id==0)db.Asilar.Add(a);await db.SaveChangesAsync();return RedirectToAction(nameof(Asilar),new{hayvanId=f.HayvanId});}
+    [HttpPost] public async Task<IActionResult> AsiSil(int id){var h=await HekimId();if(h==0)return Forbid();var a=await db.Asilar.FirstOrDefaultAsync(x=>x.Id==id&&x.HekimId==h);if(a==null)return NotFound();db.Asilar.Remove(a);await db.SaveChangesAsync();return RedirectToAction(nameof(Asilar));}
 }

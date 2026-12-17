@@ -1,4 +1,9 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+/* Data Annotations tarafından üretilen data-val kurallarını istemcide uygular.
+   Sunucu ModelState doğrulaması her zaman esas alınır. */
+(function($){
+  function error(input,msg){const form=input.form;const span=Array.from(form.querySelectorAll('[data-valmsg-for]')).find(x=>x.dataset.valmsgFor===input.name);if(span){span.textContent=msg;span.classList.toggle('field-validation-error',!!msg);span.classList.toggle('field-validation-valid',!msg);}input.classList.toggle('is-invalid',!!msg);return !msg;}
+  function check(input){if(input.disabled||input.type==='checkbox'||input.type==='file')return true;const d=input.dataset,v=input.value.trim();let msg='';const number=Number(v.replace(',','.'));if(d.valRequired&&!v)msg=d.valRequired;else if(v){if(d.valLengthMin&&v.length<Number(d.valLengthMin)||d.valLengthMax&&v.length>Number(d.valLengthMax))msg=d.valLength||'Uzunluk geçersiz.';else if(d.valEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))msg=d.valEmail;else if(d.valRangeMin!==undefined&&(!Number.isFinite(number)||number<Number(d.valRangeMin.replace(',','.'))||number>Number(d.valRangeMax.replace(',','.'))))msg=d.valRange;else if(d.valRegexPattern&&!new RegExp(d.valRegexPattern).test(v))msg=d.valRegex;else if(d.valEqualtoOther){let other=input.form.elements[d.valEqualtoOther.replace(/^\*\./,'')];if(other&&v!==other.value)msg=d.valEqualto;}else if(input.name==='Sifre'&&input.form.querySelector('[name=SifreTekrar]')&&!/\d/.test(v))msg='Şifre en az bir rakam içermelidir.';}return error(input,msg);}
+  $(document).on('submit','form',function(e){const submit=e.originalEvent?.submitter;if(this.dataset.confirm&&!confirm(this.dataset.confirm)){e.preventDefault();return;}if(submit?.dataset.confirmButton&&!confirm(submit.dataset.confirmButton)){e.preventDefault();return;}if(!this.classList.contains('validate-form')||submit?.formNoValidate)return;let valid=true;for(const input of this.querySelectorAll('[data-val=true]'))if(!check(input))valid=false;if(!valid){e.preventDefault();this.querySelector('.is-invalid:not([type=hidden])')?.focus();}});
+  $(document).on('change input','.validate-form [data-val=true]',function(){if(this.classList.contains('is-invalid')||this.classList.contains('input-validation-error'))check(this);});
+  $(function(){const path=location.pathname.toLowerCase();$('.panel-menu a').each(function(){if(this.pathname.toLowerCase()===path&&this.search===location.search)this.classList.add('active');});});
+})(jQuery);

@@ -1,0 +1,3 @@
+@model IList<Kullanici>
+@{ViewData["Title"]="Üyeler";}
+<div class="page-heading"><div><h1>Üyeler</h1><p>Kayıtlı hayvan sahipleri.</p></div></div><div class="surface table-responsive p-0"><table class="table align-middle mb-0"><thead><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th></tr></thead><tbody>@foreach(var u in Model){<tr><td>@u.AdSoyad</td><td>@u.Email</td><td>Üye</td></tr>}@if(Model.Count==0){<tr><td colspan="3">Henüz üye yok.</td></tr>}</tbody></table></div>

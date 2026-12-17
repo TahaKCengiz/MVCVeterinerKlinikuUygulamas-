@@ -1,0 +1,1 @@
+(function(){const t=document.getElementById('mcpTedavi'),h=document.getElementById('mcpHekim');if(!t||!h)return;function update(){for(const o of h.options){if(o.value==='0')continue;o.hidden=!o.dataset.treatments.split(',').includes(t.value);o.disabled=o.hidden;}if(h.selectedOptions[0]?.disabled)h.value='0';}t.addEventListener('change',update);update();})();

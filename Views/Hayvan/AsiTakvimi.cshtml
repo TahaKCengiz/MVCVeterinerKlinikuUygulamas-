@@ -1,0 +1,13 @@
+@model AsiHatirlatmaForm
+@{ViewData["Title"]=Model.Id==0?"Aşı hatırlatması ekle":"Aşı hatırlatmasını düzenle";}
+<div class="page-heading"><div><a asp-action="Detay" asp-route-id="@Model.HayvanId" class="small">← @ViewBag.Hayvan</a><h1>@ViewData["Title"]</h1><p>@ViewBag.Hayvan için periyodik kişisel aşı takvimi.</p></div></div>
+<section class="form-card">
+<form asp-action="AsiTakvimi" method="post" class="validate-form">
+<input asp-for="Id" type="hidden"/><input asp-for="HayvanId" type="hidden"/>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control" placeholder="Örn. Kuduz aşısı"/><span asp-validation-for="Ad" class="field-error"></span></div>
+<div class="mb-3"><label asp-for="SonrakiTarih" class="form-label"></label><input asp-for="SonrakiTarih" type="date" class="form-control"/><span asp-validation-for="SonrakiTarih" class="field-error"></span></div>
+<div class="mb-3"><label asp-for="PeriyotAy" class="form-label"></label><input asp-for="PeriyotAy" type="number" min="1" max="24" class="form-control"/><span asp-validation-for="PeriyotAy" class="field-error"></span><div class="form-text">Örneğin 3, 6 veya 12 ay. Tarihi ve aralığı hekiminizin önerisine göre belirleyin.</div></div>
+<p class="note">Bu kişisel bir hatırlatmadır; aşının uygulandığını göstermez ve hekim kayıtlarını değiştirmez.</p>
+<div class="form-actions"><button class="btn btn-dark">Kaydet</button><a asp-action="Detay" asp-route-id="@Model.HayvanId" class="btn btn-outline-dark">Vazgeç</a></div>
+</form></section>
