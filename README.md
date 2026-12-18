@@ -85,3 +85,17 @@ MCP adresi: `http://localhost:5180/mcp`
 
 Araçlar Akıllı Asistan sayfasından kullanılmak üzere hazırlanmıştır. MVC, API ve MCP ortak servis katmanını kullanır. MCP Inspector ile Streamable HTTP üzerinden, üye oturumuyla test edilebilir (`npx @modelcontextprotocol/inspector`). Ücretli API anahtarı gerekmez.
 
+## MCP Inspector ekran görüntüleri
+
+### MCP sunucusuna bağlantı
+
+PetVet MCP sunucusuna `http://localhost:5180/mcp` adresinden Streamable HTTP protokolü ile bağlantı kurulmuştur. Inspector ekranındaki Connected durumu bağlantının başarılı olduğunu göstermektedir.
+
+![MCP Inspector – PetVet sunucu bağlantısı](docs/mcp/mcp-baglanti.png)
+
+### MCP araçlarının listelenmesi ve randevu oluşturma aracı
+
+Tools sekmesinde `randevu_olustur`, `uygun_saatler` ve `yaklasan_asilar` olmak üzere üç MCP aracı listelenmektedir. `randevu_olustur` aracı, üyenin kendi hayvanı için Bekliyor durumunda randevu oluşturmak üzere hayvanId, tedaviId, hekimId, tarih (yyyy-MM-dd) ve saat (HH:mm) parametrelerini alır. Aşağıdaki ekran görüntüsünde aracın çağrı öncesindeki parametre formu gösterilmektedir.
+
+![MCP Inspector – Araç listesi ve randevu oluşturma formu](docs/mcp/mcp-araclar.png)
+
