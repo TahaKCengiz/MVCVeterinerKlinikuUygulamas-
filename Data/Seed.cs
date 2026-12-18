@@ -7,7 +7,7 @@ public static class Seed {
         var db=services.GetRequiredService<PetVetDb>(); await db.Database.MigrateAsync();
         var roles=services.GetRequiredService<RoleManager<IdentityRole>>(); var users=services.GetRequiredService<UserManager<Kullanici>>();
         foreach(var role in new[]{"Admin","Veteriner","Üye"}) if(!await roles.RoleExistsAsync(role)) Kontrol(await roles.CreateAsync(new IdentityRole(role)));
-        var email=config["AdminEmail"] ?? "ogrencinumarasi@sakarya.edu.tr";
+        var email=config["AdminEmail"] ?? "B241210086@sakarya.edu.tr";
         var admin=await users.FindByNameAsync(email);
         if(admin==null) {
             admin=new Kullanici{UserName=email,Email=email,AdSoyad="PetVet Yönetici",EmailConfirmed=true};
